@@ -1,0 +1,170 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+<!--**********************************
+            Content body start
+        ***********************************-->
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <!-- Row -->
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="mb-4 pb-3">
+                    <ul class="d-flex align-items-center flex-wrap">
+                        <li><a href="/admin/blogs/add-blog" class="btn btn-primary btn-sm">Add Blog</a></li>
+                        <!-- <li><a href="" class="btn btn-primary btn-sm mx-1">Blog Category</a></li> -->
+                        <!-- <li><a href="" class="btn btn-primary btn-sm mt-sm-0 mt-1">Add Blog Category</a></li> -->
+                    </ul>
+                </div>
+                <div class="filter cm-content-box box-primary">
+                    <div class="content-title SlideToolHeader">
+                        <div class="cpa">
+                            <i class="fa-solid fa-file-lines me-1"></i>Blogs List
+                        </div>
+                        <div class="tools">
+                            <a href="javascript:void(0);" class="expand handle"><i class="fal fa-angle-down"></i></a>
+                        </div>
+                    </div>
+                    <div class="cm-content-body form excerpt">
+                        <div class="card-body pb-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Modified</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (blogs.length> 0) { %>
+                                        <% blogs.forEach((blog, index)=> { %>
+                                            <tr>
+                                                <td>
+                                                    <%= (currentPage - 1) * limit + index + 1 %>
+                                                </td>
+                                                <td>
+                                                    <%= blog.title %>
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <i
+                                                            class="fa fa-circle me-2 <%= blog.status === 'Published' ? 'text-success' : 'text-danger' %>"></i>
+                                                        <%= blog.status %>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <%= blog.updatedAt.toLocaleDateString('en-IN', { day: '2-digit' , month: 'short' ,
+                                                        year: 'numeric' }) %>
+                                                </td>
+                                                <td class="text-center">
+                                                    <a href="/admin/blogs/edit-blog/<%= blog._id %>" class="btn btn-warning btn-sm me-1">
+                                                        <i class="fa-solid fa-pen-to-square"></i>
+                                                    </a>
+                                                    <!-- <a href="/admin/blogs/delete/<%= blog._id %>" class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('Are you sure you want to delete this blog?');">
+                                                        <i class="fa-solid fa-trash"></i>
+                                                    </a> -->
+
+                                                    <a href="#" class="btn btn-danger btn-sm delete-blog" data-id="<%= blog._id %>">
+                                                        <i class="fa-solid fa-trash"></i>
+                                                    </a>
+
+
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                                <% } else { %>
+                                                    <tr>
+                                                        <td colspan="5" class="text-center text-muted">No blogs found</td>
+                                                    </tr>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        
+                            <!-- Pagination -->
+                            <div class="d-flex align-items-center justify-content-between flex-wrap mt-3">
+                                <p class="mb-2 me-3">
+                                    Page <%= currentPage %> of <%= totalPages %>, showing <%= blogs.length %> records
+                                </p>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination mb-0">
+                                        <% if (currentPage> 1) { %>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<%= currentPage - 1 %>">
+                                                    <i class="fa-solid fa-angle-left"></i>
+                                                </a>
+                                            </li>
+                                            <% } else { %>
+                                                <li class="page-item disabled"><span class="page-link"><i
+                                                            class="fa-solid fa-angle-left"></i></span></li>
+                                                <% } %>
+                        
+                                                    <% for (let i=1; i <=totalPages; i++) { %>
+                                                        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                                                            <a class="page-link" href="?page=<%= i %>">
+                                                                <%= i %>
+                                                            </a>
+                                                        </li>
+                                                        <% } %>
+                        
+                                                            <% if (currentPage < totalPages) { %>
+                                                                <li class="page-item">
+                                                                    <a class="page-link" href="?page=<%= currentPage + 1 %>">
+                                                                        <i class="fa-solid fa-angle-right"></i>
+                                                                    </a>
+                                                                </li>
+                                                                <% } else { %>
+                                                                    <li class="page-item disabled"><span class="page-link"><i
+                                                                                class="fa-solid fa-angle-right"></i></span></li>
+                                                                    <% } %>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--**********************************
+            Content body end
+        ***********************************-->
+
+        <script>
+            document.querySelectorAll(".delete-blog").forEach(button => {
+                button.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const blogId = this.getAttribute("data-id");
+
+                    if (confirm("Are you sure you want to delete this blog?")) {
+                        fetch(`/admin/blogs/delete-blog/${blogId}`, {
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json"
+                            }
+                        })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    alert(data.message);
+                                    this.closest("tr").remove(); // Remove the row from table dynamically
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch(err => console.error(err));
+                    }
+                });
+            });
+        </script>
+
+
+<%-include("partials/footer.ejs") %>

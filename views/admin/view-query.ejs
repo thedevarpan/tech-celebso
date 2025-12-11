@@ -1,0 +1,107 @@
+<%-include("partials/header.ejs") %> 
+<%-include("partials/sidebar.ejs") %> 
+
+<div class="content-body default-height col-xl-6 col-xl-12">
+<div class="container-fluid">
+<div class="row">
+<div class="col-xl-12 col-lg-6">
+        <div class="col-lg-8">
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-header bg-primary text-white rounded-top-4">
+                    <h4 class="mb-0 text-white">Contact Details of <%= query.fullname %> </h4>
+                    <% if (query.isResolved !== true) {%> 
+                        <a href="/admin/toggle-contact-status/<%= query._id %>" class="btn btn-danger">Not Connected Yet</a>
+                    <%} else { %>
+                        <a href="/admin/toggle-contact-status/<%= query._id %>" class="btn btn-success">Resolved</a>
+                    <% }%> 
+                </div>
+                <div class="card-body p-4">
+        
+                    <!-- Full Name -->
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <label class="form-label fw-bold mb-0">Full Name:</label>
+                        <div class="d-flex align-items-center">
+                            <span id="fullname" class="me-2"><%= query.fullname %></span>
+                            <button onclick="copyToClipboard('fullname', 'copyIconFullname')" class="btn btn-outline-primary btn-sm">
+                                <i id="copyIconFullname" class="fa fa-copy"></i>                   
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Email -->
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <label class="form-label fw-bold mb-0">Email:</label>
+                        <div class="d-flex align-items-center">
+                            <span id="email" class="me-2"><%= query.email %></span>
+                            <button onclick="copyToClipboard('email', 'copyIconEmail')" class="btn btn-outline-primary btn-sm">
+                                <i id="copyIconEmail" class="fa fa-copy"></i>                   
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Phone -->
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <label class="form-label fw-bold mb-0">Phone:</label>
+                        <div class="d-flex align-items-center">
+                            <span id="phone" class="me-2"><%= query.phone %></span>
+                            <button onclick="copyToClipboard('phone', 'copyIconPhone')" class="btn btn-outline-primary btn-sm">
+                                <i id="copyIconPhone" class="fa fa-copy"></i>                   
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <label class="form-label fw-bold mb-0">Required Service:</label>
+                        <div class="d-flex align-items-center">
+                            <span id="phone" class="me-2"><%= query.services %></span>
+                            <button onclick="copyToClipboard('phone', 'copyIconPhone')" class="btn btn-outline-primary btn-sm">
+                                <i id="copyIconPhone" class="fa fa-copy"></i>                   
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Message -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Message:</label>
+                        <textarea class="form-control" rows="5" disabled><%= query.message %></textarea>
+                    </div>
+        
+                    <!-- Back Button -->
+                    <div class="text-end">
+                        <a href="/admin/user-query" class="btn btn-primary">Back to Queries</a> 
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+
+    // For copy to clipboard
+    function copyToClipboard(textId, iconId) {
+        const text = document.getElementById(textId).innerText;
+        const icon = document.getElementById(iconId);
+
+        navigator.clipboard.writeText(text).then(() => {
+            // Change icon to check
+            icon.classList.remove('fa-copy');
+            icon.classList.add('fa-check', 'text-success');
+
+            // Revert back after 2 seconds
+            setTimeout(() => {
+                icon.classList.remove('fa-check', 'text-success');
+                icon.classList.add('fa-copy');
+            }, 2000);
+        }).catch((err) => {
+            console.error("Copy failed", err);
+        });
+    }
+</script>
+
+
+<%-include("partials/footer.ejs") %> 

@@ -1,0 +1,174 @@
+<%-include("partials/header.ejs") %>
+    <%-include("partials/sidebar.ejs") %>
+
+        <div class="content-body default-height">
+            <div class="container-fluid">
+                <div class="row page-titles">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Service</a></li>
+                    </ol>
+                </div>
+
+
+                <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                    <div class="alert alert-success">
+                        <%= success_msg %>
+                    </div>
+                <% } %>
+
+                <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                    <div class="alert alert-danger">
+                        <%= error_msg %>
+                    </div>
+                <%} %>
+
+
+
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h4 class="card-title">Add New Case Study</h4>
+                                            </div>
+                                            <div class="card-body">
+                                            <form action="/admin/case-studies/edit-case-study/<%= caseStudy._id %>" method="POST" enctype="multipart/form-data">
+                                            
+                                                <!-- Title -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Title</label>
+                                                    <input type="text" name="title" class="form-control" value="<%= caseStudy.title %>" required>
+                                                </div>
+                                            
+                                                <!-- Featured Image -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Featured Image</label>
+                                                    <% if (caseStudy.featuredImage && caseStudy.featuredImage.url) { %>
+                                                        <img src="<%= caseStudy.featuredImage.url %>" width="100" class="mb-2"><br>
+                                                        <% } %>
+                                                            <input type="file" name="featuredImage" class="form-control">
+                                                </div>
+                                            
+                                                <!-- Company Logo -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Company Logo</label>
+                                                    <% if (caseStudy.companyLogo && caseStudy.companyLogo.url) { %>
+                                                        <img src="<%= caseStudy.companyLogo.url %>" width="100" class="mb-2"><br>
+                                                        <% } %>
+                                                            <input type="file" name="companyLogo" class="form-control">
+                                                </div>
+                                            
+                                                <!-- Organic Traffic -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Organic Traffic</label>
+                                                    <input type="text" name="organicTraffic" class="form-control" value="<%= caseStudy.organicTraffic %>">
+                                                </div>
+                                            
+                                                <!-- Online Revenue -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Online Revenue</label>
+                                                    <input type="text" name="onlineRevenue" class="form-control" value="<%= caseStudy.onlineRevenue %>">
+                                                </div>
+                                            
+                                                <!-- Category -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Category</label>
+                                                    <input type="text" name="category" class="form-control" value="<%= caseStudy.category %>">
+                                                </div>
+                                            
+                                                <!-- Clients -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Client Name</label>
+                                                    <input type="text" name="clients" class="form-control" value="<%= caseStudy.clients %>">
+                                                </div>
+                                            
+                                                <!-- Location -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Location</label>
+                                                    <input type="text" name="location" class="form-control" value="<%= caseStudy.location %>">
+                                                </div>
+                                            
+                                                <!-- Date -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Date</label>
+                                                    <input type="date" name="date" class="form-control"
+                                                        value="<%= caseStudy.date ? caseStudy.date.toISOString().split('T')[0] : '' %>">
+                                                </div>
+                                            
+                                                <!-- Downloadable Files -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Download PDF</label>
+                                                    <input type="file" name="downloadPdf" class="form-control">
+                                                    <% if (caseStudy.downloadPdf && caseStudy.downloadPdf.url) { %>
+                                                        <a href="<%= caseStudy.downloadPdf.url %>" target="_blank">View PDF</a>
+                                                        <% } %>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Download DOC</label>
+                                                    <input type="file" name="downloadDocs" class="form-control">
+                                                    <% if (caseStudy.downloadDocs && caseStudy.downloadDocs.url) { %>
+                                                        <a href="<%= caseStudy.downloadDocs.url %>" target="_blank">View DOC</a>
+                                                        <% } %>
+                                                </div>
+                                            
+                                                <!-- Note -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Note</label>
+                                                    <textarea name="note" class="form-control" rows="2"><%= caseStudy.note %></textarea>
+                                                </div>
+                                            
+                                                <!-- Client Overview -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Client Overview</label>
+                                                    <textarea name="clientOverview" class="form-control" rows="3"><%= caseStudy.clientOverview %></textarea>
+                                                </div>
+                                            
+                                                <!-- Challenges -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Challenges</label>
+                                                    <textarea name="challenges" class="form-control" rows="3"><%= caseStudy.challenges %></textarea>
+                                                </div>
+                                            
+                                                <!-- Outcomes -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Outcomes (Max 4)</label>
+                                                    <% let outcomes=caseStudy.outcomes || []; %>
+                                                        <% for(let i=0; i<4; i++){ %>
+                                                            <input type="text" name="outcomes[]" class="form-control mb-2"
+                                                                value="<%= outcomes[i] ? outcomes[i] : '' %>" placeholder="Outcome <%= i+1 %>">
+                                                            <% } %>
+                                                </div>
+                                            
+                                                <!-- Key Takeaway -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Key Takeaway</label>
+                                                    <textarea name="keyTakeaway" class="form-control" rows="3"><%= caseStudy.keyTakeaway %></textarea>
+                                                </div>
+                                            
+                                                <!-- Related Images -->
+                                                <div class="mb-3">
+                                                    <label class="form-label">Related Image 1</label>
+                                                    <% if (caseStudy.relatedImage1 && caseStudy.relatedImage1.url) { %>
+                                                        <img src="<%= caseStudy.relatedImage1.url %>" width="100" class="mb-2"><br>
+                                                        <% } %>
+                                                            <input type="file" name="relatedImage1" class="form-control">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Related Image 2</label>
+                                                    <% if (caseStudy.relatedImage2 && caseStudy.relatedImage2.url) { %>
+                                                        <img src="<%= caseStudy.relatedImage2.url %>" width="100" class="mb-2"><br>
+                                                        <% } %>
+                                                            <input type="file" name="relatedImage2" class="form-control">
+                                                </div>
+                                            
+                                                <button type="submit" class="btn btn-primary">Update Case Study</button>
+                                            </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+            </div>
+        </div>
+        <%-include("partials/footer.ejs") %>

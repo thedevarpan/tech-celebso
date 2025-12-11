@@ -1,0 +1,92 @@
+<!--**********************************
+            Footer start
+        ***********************************-->
+<div class="footer">
+    <div class="copyright">
+        <p>Copyright © Designed &amp; Developed by <a href="https://ooglesoft.com" target="_blank">Supriya</a> 2025
+        </p>
+    </div>
+</div>
+<!--**********************************
+            Footer end
+***********************************-->
+
+</div>
+<!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+<!--**********************************
+        Scripts
+    ***********************************-->
+<!-- Required vendors -->
+<script src="/admin/vendor/global/global.min.js"></script>
+<script src="/admin/vendor/bootstrap-select/js/bootstrap-select.min.js"></script>
+
+
+<!-- counter -->
+<script src="/admin/vendor/counter/counter.min.js"></script>
+<script src="/admin/vendor/counter/waypoint.min.js"></script>
+
+<!-- Apex Chart -->
+<script src="/admin/vendor/apexchart/apexchart.js"></script>
+<script src="/admin/vendor/chart-js/chart.bundle.min.js"></script>
+<!-- Chart piety plugin files -->
+<script src="/admin/vendor/peity/jquery.peity.min.js"></script>
+<!-- Dashboard 1 -->
+<script src="/admin/js/dashboard/dashboard-1.js"></script>
+
+<script src="/admin/vendor/owl-carousel/owl.carousel.js"></script>
+
+<script src="/admin/js/custom.min.js"></script>
+<script src="/admin/js/dlabnav-init.js"></script>
+<script src="/admin/js/demo.js"></script>
+<script src="/admin/js/styleSwitcher.js"></script>
+<!-- CK editor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<script>
+    function cardsCenter() {
+        /*  testimonial one function by = owl.carousel.js */
+        jQuery('.card-slider').owlCarousel({
+            loop: true,
+            margin: 0,
+            nav: true,
+            //center:true,
+            slideSpeed: 3000,
+            paginationSpeed: 3000,
+            dots: true,
+            navText: ['<i class="fas fa-arrow-left"></i>', '<i class="fas fa-arrow-right"></i>'],
+            responsive: {
+                0: {
+                    items: 1
+                },
+                576: {
+                    items: 1
+                },
+                800: {
+                    items: 1
+                },
+                991: {
+                    items: 1
+                },
+                1200: {
+                    items: 1
+                },
+                1600: {
+                    items: 1
+                }
+            }
+        })
+    }
+
+    jQuery(window).on('load', function () {
+        setTimeout(function () {
+            cardsCenter();
+        }, 1000);
+    });
+</script>
+
+</body>
+
+</html>

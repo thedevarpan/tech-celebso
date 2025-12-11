@@ -1,0 +1,130 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <div class="row page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Service</a></li>
+            </ol>
+        </div>
+
+
+        <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+            <div class="alert alert-success">
+                <%= success_msg %>
+            </div>
+        <% } %>
+        
+        <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+            <div class="alert alert-danger">
+                <%= error_msg %>
+            </div>
+        <%} %>
+
+
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Add New Service</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="/admin/services/create-service" method="POST" enctype="multipart/form-data">
+                            <!-- Title -->
+                            <div class="mb-3">
+                                <label class="form-label">Title</label>
+                                <input type="text" name="title" class="form-control" placeholder="Enter service title"
+                                    required>
+                            </div>
+
+                            <!-- Thumbnails -->
+                            <div class="mb-3">
+                                <label class="form-label">Thumbnail 1</label>
+                                <input type="file" name="thumbnail1" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Thumbnail 2 (Optional)</label>
+                                <input type="file" name="thumbnail2" class="form-control">
+                            </div>
+
+                            <!-- Overview -->
+                            <div class="mb-3">
+                                <label class="form-label">Overview</label>
+                                <textarea name="overview" class="form-control" rows="4"
+                                    placeholder="Write a short overview..." required></textarea>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="mb-3">
+                                <label class="form-label">Key Features (Max 6)</label>
+                                <% for(let i=1; i<=6; i++){ %>
+                                    <input type="text" name="keyFeatures[]" class="form-control mb-2"
+                                        placeholder="Feature <%= i %>">
+                                    <% } %>
+                            </div>
+
+                            <!-- Related Images -->
+                            <div class="mb-3">
+                                <label class="form-label">Related Image 1</label>
+                                <input type="file" name="relatedImage1" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Related Image 2</label>
+                                <input type="file" name="relatedImage2" class="form-control">
+                            </div>
+
+                            <!-- Why Choose Us -->
+                            <div class="mb-3">
+                                <label class="form-label">Why Choose Us - Description</label>
+                                <textarea name="whyChooseUsDescription" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Why Choose Us - Points (Max 7)</label>
+                                <% for(let i=1; i<=7; i++){ %>
+                                    <input type="text" name="whyChooseUsPoints[]" class="form-control mb-2"
+                                        placeholder="Reason <%= i %>">
+                                    <% } %>
+                            </div>
+
+                            <!-- Related Images for Why Choose Us -->
+                            <div class="mb-3">
+                                <label class="form-label">Related Image 3</label>
+                                <input type="file" name="relatedImage3" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Related Image 4</label>
+                                <input type="file" name="relatedImage4" class="form-control">
+                            </div>
+
+                            <!-- Excerpt -->
+                            <div class="mb-3">
+                                <label class="form-label">Excerpt (Short Summary)</label>
+                                <textarea name="excerpt" class="form-control" rows="2"></textarea>
+                            </div>
+
+                            <!-- Excerpt Points -->
+                            <div class="mb-3">
+                                <label class="form-label">Excerpt Points (Max 3)</label>
+                                <% for(let i=1; i<=3; i++){ %>
+                                    <input type="text" name="excerptPoints[]" class="form-control mb-2"
+                                        placeholder="Point <%= i %>">
+                                    <% } %>
+                            </div>
+
+                            <!-- Featured Image -->
+                            <div class="mb-3">
+                                <label class="form-label">Featured Image</label>
+                                <input type="file" name="featuredImage" class="form-control">
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="btn btn-primary">Save Service</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%-include("partials/footer.ejs") %>

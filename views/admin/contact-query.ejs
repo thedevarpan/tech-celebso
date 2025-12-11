@@ -1,0 +1,90 @@
+<%-include("partials/header.ejs") %> 
+<%-include("partials/sidebar.ejs") %> 
+
+<!--**********************************
+            Content body start
+        ***********************************-->
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <!-- row -->
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">User Query</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                                <div class="alert alert-success">
+                                    <%= success_msg %>
+                                </div>
+                                <% } %>
+                            
+                                    <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                                        <div class="alert alert-danger">
+                                            <%= error_msg %>
+                                        </div>
+                                        <% } %>
+                            <table class="table table-responsive-md">
+                                <thead>
+                                    <tr>
+                                        
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% userQuery.forEach((user, index)=> { %>
+                                        <tr>
+                                            <td><strong><%= user.fullname %></strong></td>
+                                            <td><%= user.email %></td>
+                                            <td><%= user.phone %></td>
+                                            <td><%= user.createdAt.toDateString() %>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fa fa-circle <%= user.isResolved ? 'text-success' : 'text-warning' %> me-1"></i>
+                                                    <%= user.isResolved ? 'Successful' : 'Pending' %>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <a href="/admin/toggle-contact-status/<%= user._id %>" class="btn btn-primary btn-sm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </a>
+
+                                                <a href="/admin/view-query/<%= user._id %> " class="btn btn-primary btn-sm">
+                                                    <i class="fa-solid fa-face-rolling-eyes"></i>
+                                                </a>
+
+                                                <% if (user.isResolved !== false) { %>
+                                                <form action="/admin/delete-query/<%= user._id %>" method="POST" onsubmit="return confirm('Are you sure?')"
+                                                    style="display:inline;">
+                                                    <button type="submit" class="btn btn-danger shadow btn-xs sharp">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>                                         
+                                                </form>
+                                                <% } %> 
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--**********************************
+            Content body end
+        ***********************************-->
+
+
+<%-include("partials/footer.ejs") %> 

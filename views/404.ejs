@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Oops! Page Not Found</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white flex items-center justify-center h-screen relative overflow-hidden">
+
+    <!-- Animated Background -->
+    <div class="absolute inset-0 -z-10">
+        <div class="absolute w-80 h-80 bg-purple-500 opacity-30 rounded-full blur-3xl top-10 left-20 animate-pulse">
+        </div>
+        <div class="absolute w-96 h-96 bg-blue-500 opacity-30 rounded-full blur-3xl bottom-20 right-10 animate-pulse">
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="text-center">
+        <h1 id="errorText" class="text-9xl font-extrabold tracking-widest text-yellow-400">404</h1>
+        <p class="text-2xl mt-4 text-gray-300">Oops! You lost in the internet jungle 🌴</p>
+        <p class="text-gray-400 mt-2">The page <span class="text-pink-400">
+                <%= url %>
+            </span> doesn’t exist... yet 😉</p>
+
+        <!-- Funny Animation Emoji -->
+        <div class="mt-8 flex justify-center">
+            <div id="emoji" class="text-6xl animate-bounce">🦄</div>
+        </div>
+
+        <!-- Button -->
+        <a href="/"
+            class="mt-10 inline-block bg-yellow-400 text-black font-bold px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition transform">
+            🚀 Back to Home
+        </a>
+    </div>
+
+    <!-- GSAP Animation -->
+    <script>
+        gsap.from("#errorText", {
+            duration: 1.2,
+            y: -200,
+            ease: "bounce"
+        });
+        gsap.to("#emoji", {
+            rotation: 360,
+            repeat: -1,
+            duration: 3,
+            ease: "linear"
+        });
+    </script>
+</body>
+
+</html>

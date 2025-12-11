@@ -1,0 +1,275 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+<!--**********************************
+    Content body start
+***********************************-->
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12">
+
+                <!-- Page Title -->
+                <div class="row page-titles">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">CMS</a></li>
+                        <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Project</a></li>
+                    </ol>
+                </div>
+
+                <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                    <div class="alert alert-success">
+                        <%= success_msg %>
+                    </div>
+                <% } %>
+                
+                <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                    <div class="alert alert-danger">
+                        <%= error_msg %>
+                    </div>
+                <% } %>
+
+
+                <div class="row">
+                    <div class="col-xl-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <form action="/admin/projects/add-project" method="post" enctype="multipart/form-data" >
+
+                                    <!-- Project Name -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Project Name</label>
+                                        <input type="text" name="projectname" class="form-control" placeholder="Enter Project Name" >
+                                    </div>
+
+                                    <div class="row">
+                                        <!-- Slug (Auto Generated) -->
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Slug (Auto)</label>
+                                            <input type="text" class="form-control" placeholder="Auto Generated" readonly>
+                                        </div>
+
+                                        <!-- Project url -->
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Project URL</label>
+                                            <input type="text" name="projectUrl" class="form-control" placeholder="Project Live URL">
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Thumbnails -->
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Thumbnail 1</label>
+                                            <input type="file" name="thumbnail1" class="form-control" >
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Thumbnail 2</label>
+                                            <input type="file" name="thumbnail2"  class="form-control" >
+                                        </div>
+                                    </div>
+                                    <!-- Industry -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Industry</label>
+                                        <select name="industry" class="form-control" >
+                                            <option value="">Select Industry</option>
+                                            <option>Web</option>
+                                            <option>Mobile</option>
+                                            <option>Software</option>
+                                            <option>AI</option>
+                                            <option>Marketing</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+
+                                <!-- Solution -->
+                                <div class="mb-3">
+                                    <label class="form-label">Solution</label>
+                                    <select name="solution" class="form-control" >
+                                        <option value="">Select Solution</option>
+                                        <option>Website</option>
+                                        <option>App</option>
+                                        <option>E-Commerce</option>
+                                        <option>CRM</option>
+                                        <option>Branding</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+
+
+                                    <!-- Client Info -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Client Name</label>
+                                        <input type="text" name="clientName" class="form-control" placeholder="Client Name">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Completed Date</label>
+                                        <input type="date" name="completedDate" class="form-control">
+                                    </div>
+
+                                    <!-- Details -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Client Needs</label>
+                                        <textarea class="form-control" name="clientNeeds" rows="3"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Our Approach</label>
+                                        <textarea class="form-control" name="ourApproach" rows="3"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Services Provided</label>
+                                        <textarea class="form-control" name="servicesProvided" rows="3"></textarea>
+                                    </div>
+
+                                    <!-- Service Points (Dynamic) -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Service Points (Max 4)</label>
+                                        <div id="servicePointsContainer"></div>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addServicePoint()">➕ Add More</button>
+                                    </div>
+
+                                    <!-- Challenges -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Challenges</label>
+                                        <textarea name="challenges" class="form-control" rows="3"></textarea>
+                                    </div>
+
+                                    <!-- Related Images (Max 3) -->
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Related Image 1</label>
+                                        <input type="file" name="relatedImages" class="form-control" >
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Related Image 2</label>
+                                        <input type="file" name="relatedImages" class="form-control" >
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Related Image 3</label>
+                                        <input type="file" name="relatedImages" class="form-control">
+                                    </div>
+                                </div>
+
+
+                                    <!-- Result (Dynamic) -->
+                                <div class="mb-3">
+                                    <label class="form-label">Result (Max 10)</label>
+                                    <div id="resultContainer"></div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addResult()">➕ Add More</button>
+                                </div>
+
+                                    <!-- Client Review -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Client Review</label>
+                                        <textarea name="clientReview" class="form-control" rows="3"></textarea>
+                                    </div>
+
+                                    <!-- Status -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Status</label>
+                                        <select name="status" class="form-control">
+                                            <option>Published</option>
+                                            <option selected>Draft</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Save Project</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar (Preview / Tips) -->
+                    <div class="col-xl-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Project Preview</h5>
+                                <p>Once you fill in details, preview will show here (optional feature later).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--**********************************
+    Content body end
+***********************************-->
+
+<!-- JS for Dynamic Fields -->
+<!-- <script>
+    function addServicePoint() {
+        const container = document.getElementById("servicePointsContainer");
+        const div = document.createElement("div");
+        div.className = "input-group mb-2";
+        div.innerHTML = `
+            <input type="text" class="form-control" placeholder="Enter point" required>
+            <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+        `;
+        if (container.childElementCount < 4) {
+            container.appendChild(div);
+        } else {
+            alert("Maximum 4 service points allowed!");
+        }
+    }
+
+    function addResult() {
+        const container = document.getElementById("resultContainer");
+        const div = document.createElement("div");
+        div.className = "input-group mb-2";
+        div.innerHTML = `
+            <input type="text" class="form-control" placeholder="Enter result" required>
+            <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+        `;
+        if (container.childElementCount < 10) {
+            container.appendChild(div);
+        } else {
+            alert("Maximum 10 result points allowed!");
+        }
+    }
+</script> -->
+
+
+
+
+<script>
+    function addServicePoint() {
+        const container = document.getElementById("servicePointsContainer");
+        const div = document.createElement("div");
+        div.className = "input-group mb-2";
+        div.innerHTML = `
+            <input type="text" class="form-control" name="servicePoints[]" placeholder="Enter point" required>
+            <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+        `;
+        if (container.childElementCount < 4) {
+            container.appendChild(div);
+        } else {
+            alert("Maximum 4 service points allowed!");
+        }
+    }
+
+    
+    function addResult() {
+        const container = document.getElementById("resultContainer");
+        const div = document.createElement("div");
+        div.className = "input-group mb-2";
+        div.innerHTML = `
+            <input type="text" class="form-control" name="result[]" placeholder="Enter result" required>
+            <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+        `;
+        if (container.childElementCount < 10) {
+            container.appendChild(div);
+        } else {
+            alert("Maximum 10 result points allowed!");
+        }
+    }
+
+    window.onload = addResult; // Add at least one by default
+</script>
+
+
+<%-include("partials/footer.ejs") %>

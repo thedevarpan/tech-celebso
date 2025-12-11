@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- PAGE TITLE HERE -->
+    <title>Ooglesoft Dashboard</title>
+
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="author" content="Dexignlabs">
+    <meta name="robots" content="index, follow">
+
+    <meta name="keywords"
+        content="admin, admin dashboard, admin template, analytics, bootstrap, bootstrap5, bootstrap 5 admin template, modern, responsive admin dashboard, sales dashboard, sass, ui kit, web app, Fillow SaaS, User Interface (UI), User Experience (UX), Dashboard Design, SaaS Application, Web Application, Data Visualization, Analytics, Customization, Responsive Design, Bootstrap Framework, Charts and Graphs, Data Management, Reporting, Dark Mode, Mobile-Friendly, Dashboard Components, Integrations, Analytics Dashboard, API Integration, User Authentication">
+
+
+    <meta name="description"
+        content="Elevate your administrative efficiency and enhance productivity with the Fillow SaaS Admin Dashboard Template. Designed to streamline your tasks, this powerful tool provides a user-friendly interface, robust features, and customizable options, making it the ideal choice for managing your data and operations with ease.">
+
+    <meta property="og:title" content="Fillow : Fillow Saas Admin Bootstrap 5 Template | Dexignlabs">
+    <meta property="og:description"
+        content="Elevate your administrative efficiency and enhance productivity with the Fillow SaaS Admin Dashboard Template. Designed to streamline your tasks, this powerful tool provides a user-friendly interface, robust features, and customizable options, making it the ideal choice for managing your data and operations with ease.">
+    <meta property="og:image" content="social-image.png">
+    <meta name="format-detection" content="telephone=no">
+
+    <meta name="twitter:title" content="Fillow : Fillow Saas Admin Bootstrap 5 Template | Dexignlabs">
+    <meta name="twitter:description"
+        content="Elevate your administrative efficiency and enhance productivity with the Fillow SaaS Admin Dashboard Template. Designed to streamline your tasks, this powerful tool provides a user-friendly interface, robust features, and customizable options, making it the ideal choice for managing your data and operations with ease.">
+    <meta name="twitter:image" content="social-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- MOBILE SPECIFIC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- FAVICONS ICON -->
+    <link rel="shortcut icon" type="image/png" href="images/favicon.png">
+    <link href="/admin/vendor/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet">
+    <link href="/admin/css/style.css" rel="stylesheet">
+
+</head>
+<body>
+  <div class="fix-wrapper">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-6">
+                    <div class="card mb-0 h-auto">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <a href="/"><img class="logo-auth" src="/admin/images/logo-full.png" alt=""></a>
+                            </div>
+                            <h4 class="text-center mb-4">Sign in your account</h4>
+                            <form action="/account/login" method="post">
+                                <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                                    <div class="alert alert-success">
+                                        <%= success_msg %>
+                                    </div>
+                                <% } %>
+                                
+                                <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                                    <div class="alert alert-danger">
+                                        <%= error_msg %>
+                                    </div>
+                                <% } %>
+
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="Enter your email" id="email">
+                                </div>
+
+                                <div class="mb-sm-4 mb-3 position-relative">
+                                    <label class="form-label" for="dlab-password">Password</label>
+                                    <input type="password" name="password" id="dlab-password" class="form-control">
+                                    <span class="show-pass eye">
+                                        <i class="fa fa-eye-slash"></i>
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                </div>
+
+                                <div class="form-row d-flex flex-wrap justify-content-between mb-2">
+                                    <div class="form-group mb-sm-4 mb-1">
+                                        <div class="form-check custom-checkbox ms-1">
+                                            <input type="checkbox" name="remember" class="form-check-input" id="basic_checkbox_1">
+                                            <label class="form-check-label" for="basic_checkbox_1">Remember my preference</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group ms-2">
+                                        <a href="/account/forget-password">Forgot Password?</a>
+                                    </div>
+                                    
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                                </div>
+                            </form>
+                            <div class="new-account mt-3">
+                                <p>Don't have an account? <a class="text-primary" href="/account/signup">Sign up</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<%- include("partials/footer.ejs") %>

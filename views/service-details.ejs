@@ -1,0 +1,340 @@
+<%- include("partials/header.ejs") %>
+        <!-- Breadcrumb Section Start -->
+        <div class="breadcrumb-section mb-130">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-8 col-lg-10">
+                        <div class="banner-content">
+                            <h1>Service Details</h1>
+                            <ul class="breadcrumb-list">
+                                <li><a href="/">Home</a></li>
+                                <li>
+                                    <svg width="25" height="6" viewBox="0 0 25 6" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M5 2.5L0 0.113249V5.88675L5 3.5V2.5ZM20 3.5L25 5.88675V0.113249L20 2.5V3.5ZM4.5 3.5H20.5V2.5H4.5V3.5Z" />
+                                    </svg>
+                                    Service Details
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Breadcrumb Section End -->
+        
+        <!-- Service Details Page Start -->
+        <div class="service-details-page mb-130">
+            <div class="container">
+                <div class="details-content-wrap mb-130">
+                    <div class="post-thumb mb-70">
+                        <div class="swiper service-details-post-slider">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="<%= service.thumbnail1  %>" alt="">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="<%= service.thumbnail1  %>" alt="">
+                                </div>
+                                <!-- <div class="swiper-slide">
+                                    <img src="/assets/img/innerpages/service-details-thumb-img3.jpg" alt="">
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="slider-btn-grp">
+                            <div class="slider-btn post-slider-prev">
+                                <svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                    <g>
+                                        <path
+                                            d="M11.002 13.0005C10.002 10.5005 5.00195 8.00049 2.00195 7.00049C5.00195 6.00049 9.50195 4.50049 11.002 1.00049"
+                                            stroke-width="1.5" stroke-linecap="round" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="slider-btn post-slider-next">
+                                <svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                    <g>
+                                        <path
+                                            d="M2.99805 13.0005C3.99805 10.5005 8.99805 8.00049 11.998 7.00049C8.99805 6.00049 4.49805 4.50049 2.99805 1.00049"
+                                            stroke-width="1.5" stroke-linecap="round" />
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-xl-8 col-lg-10">
+                            <div class="post-title-and-tag">
+                                <h2> <%= service.title  %></h2>
+                                <ul class="tag-list">
+                                    <li><a href="">Custom</a></li>
+                                    <li><a href="">Responsive</a></li>
+                                    <li><a href="">Maintenance</a></li>
+                                    <li><a href="">UI/UX Design</a></li>
+                                </ul>
+                                <svg class="divider-line" width="873" height="6" viewBox="0 0 873 6"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M5 2.5L0 0.113249V5.88675L5 3.5V2.5ZM867.5 3.5L872.5 5.88675V0.113249L867.5 2.5V3.5ZM4.5 3.5H868V2.5H4.5V3.5Z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row gy-4 justify-content-between mb-70">
+                        <div class="col-xl-5 col-lg-6">
+                            <h2>Service Overview</h2>
+                            <span class="line-break"></span>
+                            <p> <%= service.overview %></p>
+                            <span class="line-break"></span>
+                            <!-- <p>This milestone is a testament to the hard work, creativity, and dedication of our incredible team
+                                and the unwavering support from our clients and partners. We are grateful for the trust placed
+                                in us and the collaborative efforts that have fueled our success.</p> -->
+                        </div>
+                        <div class="col-xl-5 col-lg-6">
+                            <h2>Key Feature</h2>
+                            <span class="line-break"></span>
+                            
+                            <ul class="list-unstyled d-inline">
+                                <% if(service.keyFeatures && service.keyFeatures.length) { %>
+                                    <% service.keyFeatures.forEach(feature=> { %>
+                                        <li class="d-inline-block me-3">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M4.5236 9.35783L6.0516 11.5708C6.99992 10.2009 11.2151 3.50919 13.6388 0.400391C11.1287 5.14183 8.94664 10.0882 6.98408 15.0588C6.70248 15.7717 5.69832 15.7839 5.40264 15.0767C4.46776 12.8415 3.46264 10.6202 2.36328 8.46199C3.15368 8.30391 3.99656 8.56743 4.52344 9.35783H4.5236Z" />
+                                            </svg>
+                                            <%= feature %>
+                                        </li>
+                                    <% }) %>
+                                <% } %>
+                            </ul>
+
+                        </div>
+                    </div>
+                    <div class="img-grp">
+                        <div class="row g-4">
+                            <div class="col-lg-4 col-md-5">
+                                <img src="<%= service.relatedImage1  %>" alt="">
+                            </div>
+                            <div class="col-lg-8 col-md-7">
+                                <img src="<%= service.relatedImage2  %>" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="line-break"></span>
+                    <span class="line-break"></span>
+                    <span class="line-break"></span>
+                    <h2>Why Choose Us?</h2>
+                    <span class="line-break"></span>
+                    <p class="fixed-width"><%= service.whyChooseUsDescription  %></p>
+                    <span class="line-break"></span>
+                    <span class="line-break"></span>
+                    <div class="row g-4">
+
+
+                        <% const colors=["#F4DE9B", "transparent" , "#D4DFFC" , "#F4DE9B" , " transparent" , "#C1E8CF" ]; %>
+                        
+                            <% if (service.keyFeatures && service.keyFeatures.length) { %>
+                                <% service.keyFeatures.forEach((feature, index)=> { %>
+                                    <div class="col-lg-3 col-md-4 col-sm-6">
+                                        <div class="single-service" style="background-color: <%= colors[index % colors.length] %>;">
+                                            <h5>
+                                                <span>
+                                                    <%= index + 1 %>.
+                                                </span>
+                                                <%= feature %>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                        
+                                        <!-- Last Box with Contact Button -->
+                                        <div class="col-lg-3 col-md-4 col-sm-6 d-flex align-items-center justify-content-sm-center">
+                                            <a href="/contact" class="contact-btn">Start The Journey
+                                                <svg width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M1 9L9 1M9 1C7.22222 1.33333 3.33333 2 1 1M9 1C8.66667 2.66667 8 6.33333 9 9"
+                                                        stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                        <% } else { %>
+                                            <p class="text-center">No features available</p>
+                                            <% } %>
+
+                        
+                        
+                    </div>
+                    <span class="line-break"></span>
+                    <span class="line-break"></span>
+                    <span class="line-break"></span>
+                    <div class="img-grp">
+                        <div class="row g-4">
+                            <div class="col-lg-8 col-md-7">
+                                <img src="<%= service.relatedImage3 %>" alt="">
+                            </div>
+                            <div class="col-lg-4 col-md-5">
+                                <img src="<%= service.relatedImage4 %>" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="row justify-content-center">
+                    <div class="col-lg-12">
+                        <div class="details-pagination two">
+                            <% if(prevService) { %>
+                                <div class="single-pagination">
+                                    <a class="pagination-btn" href="/service/service-details/<%= prevService.slug %>">
+                                        <img src="<%= prevService.thumbnail1 %>" alt="">
+                                        <div class="btn-content">
+                                            <svg width="7" height="14" viewBox="0 0 8 13" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0 6.50008L8 0L2.90909 6.50008L8 13L0 6.50008Z"></path>
+                                            </svg>
+                                            Prev
+                                        </div>
+                                    </a>
+                                    <div class="content">
+                                        <h6><a href="/service/service-details/<%= prevService.slug %>">
+                                                <%= prevService.title %>
+                                            </a></h6>
+                                    </div>
+                                </div>
+                                <% } %>
+                
+                                    <% if(nextService) { %>
+                                        <div class="single-pagination two text-end">
+                                            <div class="content">
+                                                <h6><a href="/service/<%= nextService.slug %>">
+                                                        <%= nextService.title %>
+                                                    </a></h6>
+                                            </div>
+                                            <a class="pagination-btn" href="/service/<%= nextService.slug %>">
+                                                <img src="<%= nextService.thumbnail %>" alt="">
+                                                <div class="btn-content">
+                                                    Next
+                                                    <svg width="7" height="14" viewBox="0 0 8 13" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8 6.50008L0 0L5.09091 6.50008L0 13L8 6.50008Z"></path>
+                                                    </svg>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <% } %>
+                
+                                            <svg class="divider-line" width="6" height="88" viewBox="0 0 6 88"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M3.5 5L5.88675 0H0.113249L2.5 5H3.5ZM2.5 83L0.113249 88H5.88675L3.5 83H2.5ZM2.5 4.5V83.5H3.5V4.5H2.5Z" />
+                                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <!-- Service Details Page End -->
+        
+        <!-- home3 Scroll Text Section Start -->
+        <div class="home3-scroll-text-area">
+            <div class="scroll-text">
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+            </div>
+            <div aria-hidden="true" class="scroll-text">
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+                <a href="/contact">
+                    Contact
+                    <svg width="33" height="33" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 31L30 3M30 3C23.7778 4.16667 10.1667 6.5 2 3M30 3C28.8333 8.83333 26.5 21.6667 30 31"
+                            stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24.1624 12.3939L25 13.6783L25.8376 12.3939L31.633 3.50696L31.3462 14.3464L31.307 15.8289L32.6961 15.3096L42.4498 11.6632L36.083 20.3473L35.2536 21.4786L36.5936 21.8938L46.6206 25L36.5936 28.1062L35.2536 28.5214L36.083 29.6527L42.4498 38.3368L32.6961 34.6904L31.307 34.1711L31.3462 35.6536L31.633 46.493L25.8376 37.6061L25 36.3217L24.1624 37.6061L18.367 46.493L18.6538 35.6536L18.693 34.1703L17.3035 34.6906L7.56551 38.3368L13.9176 29.6518L14.7448 28.5208L13.4064 28.1062L3.37938 25L13.4064 21.8938L14.7448 21.4791L13.9176 20.3482L7.56551 11.6632L17.3035 15.3094L18.693 15.8297L18.6538 14.3464L18.367 3.50697L24.1624 12.3939Z"
+                        stroke-width="2" />
+                </svg>
+            </div>
+        </div>
+        <!-- home3 Scroll Text Section End -->
+<%- include("partials/footer.ejs") %>

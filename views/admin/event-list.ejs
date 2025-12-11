@@ -1,0 +1,89 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+    <div class="content-body default-height">
+        <div class="container-fluid">
+            <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                <div class="alert alert-success">
+                    <%= success_msg %>
+                </div>
+            <% } %>
+            
+            <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                <div class="alert alert-danger">
+                    <%= error_msg %>
+                </div>
+            <% } %>
+
+            <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Event List</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-responsive-md">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:80px;">#</th>
+                                            <th>Event Name</th>
+                                            <th>Event Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                       <% if (getEvents.length > 0) { %>
+                                        <% getEvents.forEach((element, index) => { %>
+
+                                            <tr>
+                                                <td><strong class="text-black"><%= index + 1 %></strong></td>
+                                                <td><%= element.eventName %></td>
+                                                <td><%= element.eventDate %></td>
+                                            <td>
+                                                <% if (element.status==="active" ) { %>
+                                                    <span class="badge light badge-success">Active</span>
+                                                <% } else if (element.status==="draft" ) { %>
+                                                    <span class="badge light badge-warning">Draft</span>
+                                                <% } else if (element.status==="expired" ) { %>
+                                                    <span class="badge light badge-danger">Expired</span>
+                                                <% } else { %>
+                                                    <span class="badge light badge-secondary"><%= element.status %></span>
+                                                <% } %>
+                                            </td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button type="button" class="btn btn-success light sharp" data-bs-toggle="dropdown">
+                                                            <svg width="20px" height="20px" viewBox="0 0 24 24" version="1.1">
+                                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                                    <rect x="0" y="0" width="24" height="24" />
+                                                                    <circle fill="#000000" cx="5" cy="12" r="2" />
+                                                                    <circle fill="#000000" cx="12" cy="12" r="2" />
+                                                                    <circle fill="#000000" cx="19" cy="12" r="2" />
+                                                                </g>
+                                                            </svg>
+                                                        </button>
+                                                        <div class="dropdown-menu">
+                                                            <a class="dropdown-item" href="#">Edit</a>
+                                                            <a class="dropdown-item" href="#">Delete</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            
+                                        <% }); %>                                        
+                                       <% } else{ %>
+                                        <tr>
+                                            <td colspan="5" class="text-center">No events found.</td>
+                                        </tr>
+                                       <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+<%-include("partials/footer.ejs") %>

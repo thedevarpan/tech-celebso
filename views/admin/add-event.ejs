@@ -1,0 +1,92 @@
+<%-include("partials/header.ejs") %>
+    <%-include("partials/sidebar.ejs") %>
+
+    <div class="content-body default-height">
+        <div class="container-fluid">
+
+            <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                <div class="alert alert-success">
+                    <%= success_msg %>
+                </div>
+            <% } %>
+            
+            <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                <div class="alert alert-danger">
+                    <%= error_msg %>
+                </div>
+            <% } %>
+
+
+            <div class="col-lg-12">
+                <div class="card-body">
+                    <form action="/admin/add-event" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Event Name -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Event Name</label>
+                                <input type="text" class="form-control" name="eventName" required placeholder="e.g. Developer Meetup">
+                            </div>
+                
+                           
+                            <!-- Event Date -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Event Date</label>
+                                <input type="date" class="form-control" name="eventDate" required>
+                            </div>
+                            
+                
+                            <!-- Event Time -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Event Time</label>
+                                <input type="time" class="form-control" name="eventTime" required>
+                            </div>
+                
+                            <!-- Venue -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Event Venue</label>
+                                <input type="text" class="form-control" name="eventVenue" required
+                                    placeholder="e.g. Tech Park, Bangalore">
+                            </div>
+                
+                            <!-- Description -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Event Description</label>
+                                <textarea class="form-control" name="eventDescription" rows="5"
+                                    placeholder="Write about the event..."></textarea>
+                            </div>
+                
+                            <!-- Banner Upload -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Event Banner</label>
+                                <input type="file" class="form-control" name="eventBanner" accept="image/*" required>
+                            </div>
+                
+                            <!-- Status (radio) -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label d-block">Status</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="status" value="active" checked>
+                                    <label class="form-check-label">Active</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="status" value="draft">
+                                    <label class="form-check-label">Draft</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="status" value="expired">
+                                    <label class="form-check-label">Expired</label>
+                                </div>
+                            </div>
+                        </div>
+                
+                        <!-- Submit -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<%-include("partials/footer.ejs") %>

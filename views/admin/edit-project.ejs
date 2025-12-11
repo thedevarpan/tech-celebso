@@ -1,0 +1,230 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+<!--**********************************
+    Content body start
+***********************************-->
+        <div class="content-body default-height">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-12">
+
+                        <!-- Page Title -->
+                        <div class="row page-titles">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="javascript:void(0)">CMS</a></li>
+                                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Project</a></li>
+                            </ol>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xl-8">
+                                <div class="card">
+                                    <div class="card-body">
+                                    <form action="/admin/projects/edit-project/<%= project._id %>" method="POST" enctype="multipart/form-data">
+                                    
+                                        <!-- Project Name -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Project Name</label>
+                                            <input type="text" name="projectname" class="form-control" value="<%= project.projectname %>" required>
+                                        </div>
+                                    
+                                        <!-- Slug (Auto) -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Slug (Auto)</label>
+                                            <input type="text" class="form-control" value="<%= project.projectname.toLowerCase().replace(/\s+/g, '-') %>"
+                                                readonly>
+                                        </div>
+                                    
+                                        <!-- Thumbnails -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Thumbnail 1</label><br>
+                                                <% if (project.thumbnail1?.url) { %>
+                                                    <img src="<%= project.thumbnail1.url %>" width="100" class="mb-2 rounded">
+                                                    <% } %>
+                                                        <input type="file" name="thumbnail1" class="form-control">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Thumbnail 2</label><br>
+                                                <% if (project.thumbnail2?.url) { %>
+                                                    <img src="<%= project.thumbnail2.url %>" width="100" class="mb-2 rounded">
+                                                    <% } %>
+                                                        <input type="file" name="thumbnail2" class="form-control">
+                                            </div>
+                                        </div>
+                                    
+                                        <!-- Industry -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Industry</label>
+                                            <select name="industry" class="form-control" required>
+                                                <option value="">Select Industry</option>
+                                                <option <%=project.industry==="Web" ? "selected" : "" %>>Web</option>
+                                                <option <%=project.industry==="Mobile" ? "selected" : "" %>>Mobile</option>
+                                                <option <%=project.industry==="Software" ? "selected" : "" %>>Software</option>
+                                                <option <%=project.industry==="AI" ? "selected" : "" %>>AI</option>
+                                                <option <%=project.industry==="Marketing" ? "selected" : "" %>>Marketing</option>
+                                                <option <%=project.industry==="Other" ? "selected" : "" %>>Other</option>
+                                            </select>
+                                        </div>
+                                    
+                                        <!-- Solution -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Solution</label>
+                                            <select name="solution" class="form-control" required>
+                                                <option value="">Select Solution</option>
+                                                <option <%=project.solution==="Website" ? "selected" : "" %>>Website</option>
+                                                <option <%=project.solution==="App" ? "selected" : "" %>>App</option>
+                                                <option <%=project.solution==="E-Commerce" ? "selected" : "" %>>E-Commerce</option>
+                                                <option <%=project.solution==="CRM" ? "selected" : "" %>>CRM</option>
+                                                <option <%=project.solution==="Branding" ? "selected" : "" %>>Branding</option>
+                                                <option <%=project.solution==="Other" ? "selected" : "" %>>Other</option>
+                                            </select>
+                                        </div>
+                                    
+                                        <!-- Client Info -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Client Name</label>
+                                            <input type="text" name="clientName" class="form-control" value="<%= project.clientName %>" required>
+                                        </div>
+                                    
+                                        <div class="mb-3">
+                                            <label class="form-label">Completed Date</label>
+                                            <input type="date" name="completedDate" class="form-control"
+                                                value="<%= project.completedDate.toISOString().split('T')[0] %>" required>
+                                        </div>
+                                    
+                                        <!-- Details -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Client Needs</label>
+                                            <textarea name="clientNeeds" class="form-control" rows="3" required><%= project.clientNeeds %></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Our Approach</label>
+                                            <textarea name="ourApproach" class="form-control" rows="3" required><%= project.ourApproach %></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Services Provided</label>
+                                            <textarea name="servicesProvided" class="form-control" rows="3"
+                                                required><%= project.servicesProvided %></textarea>
+                                        </div>
+                                    
+                                        <!-- Service Points -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Service Points (Max 4)</label>
+                                            <div id="servicePointsContainer">
+                                                <% project.servicePoints.forEach(point=> { %>
+                                                    <div class="input-group mb-2">
+                                                        <input type="text" name="servicePoints[]" value="<%= point %>" class="form-control" required>
+                                                        <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+                                                    </div>
+                                                    <% }); %>
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addServicePoint()">➕ Add
+                                                More</button>
+                                        </div>
+                                    
+                                        <!-- Challenges -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Challenges</label>
+                                            <textarea name="challenges" class="form-control" rows="3"><%= project.challenges %></textarea>
+                                        </div>
+                                    
+                                        <!-- Related Images -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Related Images</label><br>
+                                            <% project.relatedImages.forEach(img=> { %>
+                                                <img src="<%= img.url %>" width="80" class="rounded mb-1">
+                                                <% }); %>
+                                                    <input type="file" name="relatedImages" class="form-control mt-2" multiple>
+                                        </div>
+                                    
+                                        <!-- Result -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Result (Max 10)</label>
+                                            <div id="resultContainer">
+                                                <% project.result.forEach(r=> { %>
+                                                    <div class="input-group mb-2">
+                                                        <input type="text" name="result[]" value="<%= r %>" class="form-control" required>
+                                                        <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+                                                    </div>
+                                                    <% }); %>
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addResult()">➕ Add More</button>
+                                        </div>
+                                    
+                                        <!-- Client Review -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Client Review</label>
+                                            <textarea name="clientReview" class="form-control" rows="3"><%= project.clientReview %></textarea>
+                                        </div>
+                                    
+                                        <!-- Status -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Status</label>
+                                            <select name="status" class="form-control">
+                                                <option <%=project.status==="Published" ? "selected" : "" %>>Published</option>
+                                                <option <%=project.status==="Draft" ? "selected" : "" %>>Draft</option>
+                                            </select>
+                                        </div>
+                                    
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-primary">Update Project</button>
+                                        </div>
+                                    </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sidebar (Preview / Tips) -->
+                            <div class="col-xl-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>Project Preview</h5>
+                                        <p>Once you fill in details, preview will show here (optional feature later).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+    Content body end
+***********************************-->
+
+        <!-- JS for Dynamic Fields -->
+      <script>
+        function addServicePoint() {
+            const container = document.getElementById("servicePointsContainer");
+            if (container.childElementCount < 4) {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="input-group mb-2">
+                        <input type="text" name="servicePoints[]" class="form-control" placeholder="Enter point" required>
+                        <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+                    </div>
+                `);
+            } else {
+                alert("Maximum 4 service points allowed!");
+            }
+        }
+
+        function addResult() {
+            const container = document.getElementById("resultContainer");
+            if (container.childElementCount < 10) {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="input-group mb-2">
+                        <input type="text" name="result[]" class="form-control" placeholder="Enter result" required>
+                        <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">❌</button>
+                    </div>
+                `);
+            } else {
+                alert("Maximum 10 result points allowed!");
+            }
+        }
+    </script>
+
+<%-include("partials/footer.ejs") %>

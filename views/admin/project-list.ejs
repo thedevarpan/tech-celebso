@@ -1,0 +1,166 @@
+<%- include("partials/header.ejs") %>
+<%- include("partials/sidebar.ejs") %>
+<!--**********************************
+            Content body start
+        ***********************************-->
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <!-- Row -->
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="mb-4 pb-3">
+                    <ul class="d-flex align-items-center flex-wrap">
+                        <li><a href="/admin/project/add-project" class="btn btn-primary btn-sm">Add Project</a></li>
+                        <li><a href="blog-category.html" class="btn btn-primary btn-sm mx-1">Project Category</a></li>
+                </div>
+                <div class="filter cm-content-box box-primary">
+                    <div class="content-title SlideToolHeader">
+                        <div class="cpa">
+                            <i class="fa-solid fa-file-lines me-1"></i>Project List
+                        </div>
+                        <div class="tools">
+                            <a href="javascript:void(0);" class="expand handle"><i class="fal fa-angle-down"></i></a>
+                        </div>
+                    </div>
+                    <div class="cm-content-body form excerpt">
+                        <div class="card-body pb-4">
+
+                            <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                            <div class="alert alert-success">
+                                <%= success_msg %>
+                            </div>
+                            <% } %>
+                            
+                                <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                                    <div class="alert alert-danger">
+                                        <%= error_msg %>
+                                    </div>
+                                    <% } %>
+
+                            <div class="table-responsive">
+                               
+                                    
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="card-title">Projects</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-responsive-md">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S.No</th>
+                                                            <th>Title</th>
+                                                            <th>Status</th>
+                                                            <th>Modified</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <% if (projects && projects.length> 0) { %>
+                                                            <% projects.forEach((project, index)=> { %>
+                                                                <tr>
+                                                                    <td><strong>
+                                                                            <%= (currentPage - 1) * limit + index + 1 %>
+                                                                        </strong></td>
+                                                                    <td>
+                                                                        <%= project.projectname %>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="d-flex align-items-center">
+                                                                            <i class="fa fa-circle 
+                                                                                <%= project.status === 'Published' ? 'text-success' 
+                                                                                : project.status === 'Draft' ? 'text-warning' 
+                                                                                : 'text-danger' %> me-1"></i>
+                                                                            <%= project.status %>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <%= project.updatedAt.toLocaleDateString('en-IN', { day: '2-digit' ,
+                                                                            month: 'short' , year: 'numeric' }) %>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div>
+                                                                            <a href="/admin/projects/edit-project/<%= project._id %>"
+                                                                                class="btn btn-primary shadow btn-xs sharp me-1">
+                                                                                <i class="fa fa-pencil"></i>
+                                                                            </a>
+                                                                            <form
+                                                                                action="/admin/projects/delete-project/<%= project._id %>?_method=DELETE"
+                                                                                method="POST" style="display:inline;">
+                                                                                <button type="submit" class="btn btn-danger shadow btn-xs sharp">
+                                                                                    <i class="fa fa-trash"></i>
+                                                                                </button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                                <% }) %>
+                                                                    <% } else { %>
+                                                                        <tr>
+                                                                            <td colspan="5" class="text-center">No projects found.</td>
+                                                                        </tr>
+                                                                        <% } %>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                
+                                            <!-- Pagination -->
+                                            <div class="d-flex align-items-center justify-content-between flex-wrap mt-3">
+                                                <p class="mb-2 me-3">Page <%= currentPage %> of <%= totalPages %>
+                                                </p>
+                                                <nav aria-label="Page navigation">
+                                                    <ul class="pagination mb-0">
+                                                        <% if (currentPage> 1) { %>
+                                                            <li class="page-item">
+                                                                <a class="page-link" href="?page=<%= currentPage - 1 %>">
+                                                                    <i class="fa fa-angle-left"></i>
+                                                                </a>
+                                                            </li>
+                                                            <% } else { %>
+                                                                <li class="page-item disabled">
+                                                                    <span class="page-link"><i class="fa fa-angle-left"></i></span>
+                                                                </li>
+                                                                <% } %>
+                                
+                                                                    <% for (let i=1; i <=totalPages; i++) { %>
+                                                                        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                                                                            <a class="page-link" href="?page=<%= i %>">
+                                                                                <%= i %>
+                                                                            </a>
+                                                                        </li>
+                                                                        <% } %>
+                                
+                                                                            <% if (currentPage < totalPages) { %>
+                                                                                <li class="page-item">
+                                                                                    <a class="page-link" href="?page=<%= currentPage + 1 %>">
+                                                                                        <i class="fa fa-angle-right"></i>
+                                                                                    </a>
+                                                                                </li>
+                                                                                <% } else { %>
+                                                                                    <li class="page-item disabled">
+                                                                                        <span class="page-link"><i class="fa fa-angle-right"></i></span>
+                                                                                    </li>
+                                                                                    <% } %>
+                                                    </ul>
+                                                </nav>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--**********************************
+            Content body end
+        ***********************************-->
+<%- include("partials/footer.ejs") %>

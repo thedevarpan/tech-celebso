@@ -1,0 +1,94 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+<!--**********************************
+            Content body start
+        ***********************************-->
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <!-- row -->
+        <div class="row">
+            <div class="col-xl-3 col-lg-4">
+                <div class="clearfix">
+                    <div class="card card-bx profile-card author-profile m-b30">
+                        <div class="card-body">
+                            <div class="p-5">
+                                <div class="author-profile">
+                                    <div class="author-media">
+                                        <img src="images/user.jpg" alt="">
+                                        <div class="upload-link" title="" data-toggle="tooltip" data-placement="right"
+                                            data-original-title="update">
+                                            <input type="file" class="update-flie">
+                                            <i class="fa fa-camera"></i>
+                                        </div>
+                                    </div>
+                                    <div class="author-info">
+                                        <h6 class="title">Email Id</h6>
+                                        <span>@Username</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-8">
+                <div class="card profile-card card-bx m-b30">
+                    <div class="card-header">
+                        <h6 class="title">Edit Account Details</h6>
+                    </div>
+                    <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                        <div class="alert alert-success">
+                            <%= success_msg %>
+                        </div>
+                    <% } %>
+                    
+                    <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                        <div class="alert alert-danger">
+                            <%= error_msg %>
+                        </div>
+                    <%} %>
+                    <form class="profile-form" method="post" action="/account/edit-user/<%= user._id %>?_method=PUT">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class=" col-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" value="<%= user.email %>" disabled>  
+                                </div>
+
+                                <div class=" col-6 mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" name="username" class="form-control" value="<%= user.username %>" disabled>
+                                </div>
+
+                                <!-- Password (editable) -->
+                                <div class="mb-3">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" name="password" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">UPDATE</button>
+                            <a href="page-forgot-password.html" class="btn-link">Forgot your password?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+					Footer start
+				***********************************-->
+
+        <!--**********************************
+					Footer end
+				***********************************-->
+    </div>
+</div>
+<!--**********************************
+            Content body end
+        ***********************************-->
+  
+<%-include("partials/footer.ejs") %>

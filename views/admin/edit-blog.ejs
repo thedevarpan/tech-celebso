@@ -1,0 +1,133 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <div class="row page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Add Service</a></li>
+            </ol>
+        </div>
+
+
+        <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+            <div class="alert alert-success">
+                <%= success_msg %>
+            </div>
+        <% } %>
+
+        <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+            <div class="alert alert-danger">
+                <%= error_msg %>
+            </div>
+        <%} %>
+
+
+        <div class="row">
+            <form action="/admin/blogs/edit-blog/<%= blog._id %>" method="post" enctype="multipart/form-data"
+                class="card p-4 shadow-sm">
+                <h4 class="mb-3">Edit Blog</h4>
+            
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-control" value="<%- blog.title %>" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-control" required>
+                            <option value="Published" <%=blog.status==="Published" ? "selected" : "" %>>Published</option>
+                            <option value="Draft" <%=blog.status==="Draft" ? "selected" : "" %>>Draft</option>
+                        </select>
+                    </div>
+            
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Tech" <%=blog.category==="Tech" ? "selected" : "" %>>Tech</option>
+                            <option value="Design" <%=blog.category==="Design" ? "selected" : "" %>>Design</option>
+                            <option value="Marketing" <%=blog.category==="Marketing" ? "selected" : "" %>>Marketing</option>
+                            <option value="AI" <%=blog.category==="AI" ? "selected" : "" %>>AI</option>
+                            <option value="Tutorial" <%=blog.category==="Tutorial" ? "selected" : "" %>>Tutorial</option>
+                            <option value="Business" <%=blog.category==="Business" ? "selected" : "" %>>Business</option>
+                        </select>
+                    </div>
+            
+                    <div class="col-md-8">
+                        <label class="form-label">Tags (comma separated)</label>
+                        <input type="text" name="tags" class="form-control" value="<%- (blog.tags || []).join(', ') %>">
+                    </div>
+            
+                    <div class="col-12">
+                        <label class="form-label">Content</label>
+                        <textarea name="content" id="ckeditor" class="form-control" rows="10"><%- blog.content %></textarea>
+                    </div>
+            
+                    <div class="col-12">
+                        <label class="form-label">Excerpt / Quote (optional)</label>
+                        <textarea name="quotes" class="form-control" rows="3"><%- blog.quotes || '' %></textarea>
+                    </div>
+            
+                    <!-- Images -->
+                    <div class="col-md-4">
+                        <label class="form-label d-flex align-items-center justify-content-between">
+                            <span>Thumbnail</span>
+                            <% if (blog.thumbnail?.url) { %>
+                                <a href="<%= blog.thumbnail.url %>" target="_blank" class="small">View</a>
+                                <% } %>
+                        </label>
+                        <% if (blog.thumbnail?.url) { %>
+                            <img src="<%= blog.thumbnail.url %>" class="mb-2 rounded"
+                                style="width:100%;max-height:160px;object-fit:cover;">
+                            <% } %>
+                                <input type="file" name="thumbnail" class="form-control" accept="image/*">
+                                <div class="form-text">Upload to replace existing.</div>
+                    </div>
+            
+                    <div class="col-md-4">
+                        <label class="form-label d-flex align-items-center justify-content-between">
+                            <span>Related Image 1</span>
+                            <% if (blog.relatedImg1?.url) { %>
+                                <a href="<%= blog.relatedImg1.url %>" target="_blank" class="small">View</a>
+                                <% } %>
+                        </label>
+                        <% if (blog.relatedImg1?.url) { %>
+                            <img src="<%= blog.relatedImg1.url %>" class="mb-2 rounded"
+                                style="width:100%;max-height:160px;object-fit:cover;">
+                            <% } %>
+                                <input type="file" name="relatedImg1" class="form-control" accept="image/*">
+                    </div>
+            
+                    <div class="col-md-4">
+                        <label class="form-label d-flex align-items-center justify-content-between">
+                            <span>Related Image 2</span>
+                            <% if (blog.relatedImg2?.url) { %>
+                                <a href="<%= blog.relatedImg2.url %>" target="_blank" class="small">View</a>
+                                <% } %>
+                        </label>
+                        <% if (blog.relatedImg2?.url) { %>
+                            <img src="<%= blog.relatedImg2.url %>" class="mb-2 rounded"
+                                style="width:100%;max-height:160px;object-fit:cover;">
+                            <% } %>
+                                <input type="file" name="relatedImg2" class="form-control" accept="image/*">
+                    </div>
+            
+                    <div class="col-12 d-flex gap-2 justify-content-end mt-3">
+                        <a href="/admin/blog/all-blogs" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Blog</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+</div>        
+
+    <script>
+        CKEDITOR.replace('ckeditor');
+
+
+    </script>
+<%-include("partials/footer.ejs") %>

@@ -1,0 +1,134 @@
+<%-include("partials/header.ejs") %>
+<%-include("partials/sidebar.ejs") %>
+
+        <!--**********************************
+                    Content body start
+                ***********************************-->
+        <div class="content-body default-height pb-4">
+            <div class="container-fluid">
+                <% if (typeof success_msg !=='undefined' && success_msg.length> 0) { %>
+                    <div class="alert alert-success">
+                        <%= success_msg %>
+                    </div>
+                <% } %>
+                
+                <% if (typeof error_msg !=='undefined' && error_msg.length> 0) { %>
+                    <div class="alert alert-danger">
+                        <%= error_msg %>
+                    </div>
+                <% } %>
+                <form action="/admin/blogs/add-blog" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <div class="row g-4">
+                
+                        <!-- Blog Title -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Blog Title</label>
+                            <input type="text" name="title" class="form-control form-control-lg" placeholder="Enter blog title"
+                                required>
+                            <div class="invalid-feedback">Title is required.</div>
+                        </div>
+                
+                        <!-- Category -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Category</label>
+                            <select class="form-select form-select-lg" name="category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Tech">Tech</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="AI">AI</option>
+                                <option value="Tutorial">Tutorial</option>
+                                <option value="Business">Business</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a category.</div>
+                        </div>
+                
+                        <!-- Tags -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tags (comma separated)</label>
+                            <input type="text" name="tags" class="form-control form-control-lg" placeholder="e.g. nodejs, backend">
+                        </div>
+                
+                        <!-- Main Thumbnail -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Main Thumbnail</label>
+                            <input type="file" name="thumbnail" class="form-control form-control-lg" accept="image/*" required>
+                            <div class="form-text">Upload a high-quality image for your blog cover.</div>
+                            <div class="invalid-feedback">Main thumbnail is required.</div>
+                        </div>
+                
+                        <!-- Related Images -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Related Image 1 (Optional)</label>
+                            <input type="file" name="relatedImg1" class="form-control form-control-lg" accept="image/*">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Related Image 2 (Optional)</label>
+                            <input type="file" name="relatedImg2" class="form-control form-control-lg" accept="image/*">
+                        </div>
+                
+                        <!-- Content -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Content</label>
+                            <textarea name="content" id="ckeditor" class="form-control" rows="8" required></textarea>
+                            <div class="invalid-feedback">Content is required.</div>
+                        </div>
+                
+                        <!-- Quotes -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Quote (Optional)</label>
+                            <textarea name="quotes" class="form-control" rows="2" placeholder="Highlight any key quote"></textarea>
+                        </div>
+                
+                        <!-- Publish Switch -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Publish Blog?</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" name="isPublished" checked>
+                                <label class="form-check-label">Yes, make it live</label>
+                            </div>
+                        </div>
+                
+                        <!-- Status -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Status</label>
+                            <select class="form-select form-select-lg" name="status" required>
+                                <option value="Published">Published</option>
+                                <option value="Draft">Draft</option>
+                            </select>
+                        </div>
+                
+                        <!-- Submit -->
+                        <div class="col-md-12 text-end mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary px-5">
+                                <i class="bi bi-upload me-2"></i>Publish Blog
+                            </button>
+                        </div>
+                
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!--**********************************
+                    Content body end
+        ***********************************-->
+     <script>
+        CKEDITOR.replace('ckeditor');
+
+
+         // Bootstrap validation
+            (function () {
+                'use strict'
+                const forms = document.querySelectorAll('.needs-validation')
+                Array.from(forms).forEach(form => {
+                    form.addEventListener('submit', event => {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            })()
+    </script> 
+<%-include("partials/footer.ejs") %>
